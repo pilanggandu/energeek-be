@@ -1,0 +1,265 @@
+openapi: 3.0.0
+info:
+  title: 'My API'
+  version: 1.0.0
+servers:
+  -
+    url: 'http://127.0.0.1:8000'
+    description: 'Local server'
+paths:
+  /api/login:
+    post:
+      tags:
+        - Auth
+      summary: 'User login'
+      operationId: 222b2625838e3c57e017987f73598fda
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  example: admin@example.com
+                password:
+                  type: string
+                  example: password
+              type: object
+      responses:
+        200:
+          description: 'Successful response'
+        401:
+          description: 'Invalid credentials'
+      security: []
+  /api/logout:
+    post:
+      tags:
+        - Auth
+      summary: 'User logout'
+      operationId: ad65cbbd4e9f201619eae184a5961a98
+      responses:
+        200:
+          description: 'Logged out'
+      security:
+        -
+          sanctum: []
+  /api/projects:
+    get:
+      tags:
+        - Projects
+      summary: 'List projects'
+      operationId: fbc21feeb3df8a2cb519efb6480ae7d9
+      responses:
+        200:
+          description: 'Successful response'
+      security:
+        -
+          sanctum: []
+    post:
+      tags:
+        - Projects
+      summary: 'Create project'
+      operationId: a9d5bd5914cf75eaebafcf8b9e320dcf
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                status:
+                  type: string
+              type: object
+      responses:
+        201:
+          description: 'Project created'
+      security:
+        -
+          sanctum: []
+  '/api/projects/{project}':
+    get:
+      tags:
+        - Projects
+      summary: 'Get project'
+      operationId: 5dffe8ed14d1a7d4bb6a0296b271e96d
+      parameters:
+        -
+          name: project
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'Project retrieved'
+      security:
+        -
+          sanctum: []
+    put:
+      tags:
+        - Projects
+      summary: 'Update project'
+      operationId: 02080d639ac89404ca788b590b415bbd
+      parameters:
+        -
+          name: project
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                status:
+                  type: string
+              type: object
+      responses:
+        200:
+          description: 'Project updated'
+      security:
+        -
+          sanctum: []
+  /api/tasks:
+    get:
+      tags:
+        - Tasks
+      summary: 'List tasks'
+      operationId: be68905d866e856db6c738172b8d929a
+      responses:
+        200:
+          description: 'Successful response'
+      security:
+        -
+          sanctum: []
+  '/api/projects/{project}/tasks':
+    get:
+      tags:
+        - Tasks
+      summary: 'List tasks for project'
+      operationId: d2236ccc47c7a58cfdf6871adebe60f5
+      parameters:
+        -
+          name: project
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'Successful response'
+      security:
+        -
+          sanctum: []
+    post:
+      tags:
+        - Tasks
+      summary: 'Create task in project'
+      operationId: 684aec9d12991f199aed11f61a3d6fb4
+      parameters:
+        -
+          name: project
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                category_id:
+                  type: integer
+                due_date:
+                  type: string
+                  format: date
+              type: object
+      responses:
+        201:
+          description: 'Task created'
+      security:
+        -
+          sanctum: []
+  '/api/tasks/{task}':
+    put:
+      tags:
+        - Tasks
+      summary: 'Update task'
+      operationId: a6b00b06431eae3ece4a210a52501fbd
+      parameters:
+        -
+          name: task
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                category_id:
+                  type: integer
+                due_date:
+                  type: string
+                  format: date
+              type: object
+      responses:
+        200:
+          description: 'Task updated'
+      security:
+        -
+          sanctum: []
+    delete:
+      tags:
+        - Tasks
+      summary: 'Delete task'
+      operationId: 5626a232c6ca6481a76585b267774c10
+      parameters:
+        -
+          name: task
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'Task deleted'
+      security:
+        -
+          sanctum: []
+components:
+  securitySchemes:
+    sanctum:
+      type: http
+      bearerFormat: JWT
+      scheme: bearer
+tags:
+  -
+    name: Auth
+    description: Auth
+  -
+    name: Projects
+    description: Projects
+  -
+    name: Tasks
+    description: Tasks
